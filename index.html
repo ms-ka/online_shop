@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stan sklepu</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+    <h2>Lista produktów</h2>
+  <div style="margin-bottom: 20px;">
+    <br>
+
+  <label>Sortuj według:</label>
+  <select id="sortSelect">
+    <option value="id">ID (domyślnie)</option>
+    <option value="name">Nazwa (A-Z)</option>
+    <option value="price">Cena (od najniższej)</option>
+    <option value="category">Kategoria (A-Z)</option>
+  </select>
+</div>
+
+  <!-- tabela produktów -->
+  <table id="productsTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nazwa</th>
+        <th>Kategoria</th>
+        <th>Cena</th>
+        <th>Cena z rabatem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Produkty będą dodawane dynamicznie przez JS -->
+    </tbody>
+
+  </table>
+  <form id="addProductForm">
+  <input type="text" name="name" placeholder="Nazwa produktu" required>
+    <select name="category" required>
+    <option value="">-- wybierz kategorię --</option>
+    <option value="earrings">Earrings</option>
+    <option value="necklaces">Necklaces</option>
+    <option value="clothes">Clothes</option>
+    <option value="other">Other</option>
+    </select>
+  <input type="number" name="price" placeholder="Cena" step="0.01" required>
+  <input type="checkbox" name="promoSale"> Na wyprzedaży
+  <input type="number" name="promoOff" placeholder="Rabat (%)" step="1" min="0" max="100">
+  <button type="submit">Dodaj produkt</button>
+</form>
+    
+    <script src="app.js"></script>
+
+</body>
+</html>
